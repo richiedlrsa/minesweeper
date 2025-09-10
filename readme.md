@@ -13,10 +13,14 @@ A CLI version of the populadr "Minesweeper" game, written in Python. This projec
 ```
 python main.py
 ```
-3. **Choose Difficutly**: You will be prompted to select your difficulty level.
-4. **Enter Coordinates**: To reveal a square, enter the row and column number, separated by a comma (e.g., 4,5).
+3. **Choose Difficulty**: You will be prompted to select your difficulty level.
+4. **Choose to Add/Remove Flag**: 
+    * To place a flag, type "add"
+    * To remove a flag, type "remove"
+    * To reveal a square, type "No" or just press enter
+5. **Enter Coordinates**: To reveal a square, enter the row and column number, separated by a comma (e.g., 4,5).
     * The board is printed with row and columns headers to guide you.
-5. **Win or Lose**:
+6. **Win or Lose**:
     * You win by revealing every square that is not a bomb.
     * You lose if you reveal a square that contains a bomb, in which case all bomb locations will be revealed.
 

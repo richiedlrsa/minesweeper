@@ -4,6 +4,12 @@ def main_loop(current_game):
     while not current_game.has_won():
         print(current_game)
         
+        flag = input('Would you like to add/remove a flag? (enter "Add" to add, "Remove" to remove, "No" or enter to skip):  ').lower()
+        
+        while flag not in ('add', 'remove', 'no', ''):
+            print('Invalid entry. Please try again.')
+            flag = input('Would you like to add/remove a flag? (enter "Add" to add, "Remove" to remove, "No" or enter to skip):  ').lower()
+        
         try:
             row, col = input(f'Please enter a number between 0-{current_game.dim_size - 1} for the row and column respectively (e.g., 0,0): ').split(',')
             row, col = int(row.strip()), int(col.strip())
@@ -14,7 +20,17 @@ def main_loop(current_game):
             print('Invalid entry. Please try again.')
             continue
         
-        if current_game.board[row][col] == '*':
+        if flag == 'add':
+            if (row, col) not in current_game.dug:
+                current_game.board[row][col] = 'f'
+            else:
+                print('Cannot add a flag on an already revealed square.')
+        elif flag == 'remove':
+            if current_game.board[row][col] == 'f':
+                current_game.board[row][col] = current_game.count_adj_bombs(current_game.board, row, col)
+            else:
+                print('This square does not contain a flag.')
+        elif current_game.board[row][col] == '*':
             break
         elif (row, col) in current_game.dug:
             print('Position already revealed.')

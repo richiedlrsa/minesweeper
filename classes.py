@@ -13,7 +13,10 @@ class Board:
         first_row = [str(i) for i in range(self.dim_size)]
         board_to_print = '    ' + ' | '.join(first_row) + ' |' + '\n' + ('-' * (4 * self.dim_size + 3)) + '\n'
         for row in range(self.dim_size):
-            row_to_print = [str(row)] + [str(self.board[row][col]) if (row, col) in self.dug else ' ' for col in range(self.dim_size)]
+            row_to_print = [str(row)] + [
+                str(self.board[row][col]) if (row, col) in self.dug or self.board[row][col] == 'f' 
+                else ' ' 
+                for col in range(self.dim_size)]
             board_to_print += ' | '.join(row_to_print) + ' |' + '\n' + ('-' * (4 * self.dim_size + 3)) + '\n'
             
         return board_to_print
@@ -87,7 +90,7 @@ class Board:
         
         # If the current cell is a number, we've reached a cell with a bomb
         # adjacent to it, so we want to stop digging.
-        if self.board[row][col] > 0:
+        if isinstance(self.board[row][col], str) or self.board[row][col] > 0:
             return
 
         # Recursively call the function on each neighboring cell to reveal its
