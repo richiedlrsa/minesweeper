@@ -4,6 +4,8 @@ def main_loop(current_game):
     while not current_game.has_won():
         print(current_game)
         
+        first_move = True
+        
         flag = input('Would you like to add/remove a flag? (enter "Add" to add, "Remove" to remove, "No" or enter to skip):  ').lower()
         
         while flag not in ('add', 'remove', 'no', ''):
@@ -20,6 +22,10 @@ def main_loop(current_game):
             print('Invalid entry. Please try again.')
             continue
         
+        if first_move:
+            current_game.board = current_game.create_board(row, col)
+            first_move = False
+            
         if flag == 'add':
             if (row, col) not in current_game.dug:
                 current_game.board[row][col] = 'f'

@@ -6,7 +6,7 @@ class Board:
         self.bombs = bombs
         self.neighbors = {}
         self.has_bomb = set()
-        self.board = self.create_board()
+        self.board = []
         self.dug = set()
         
     def __str__(self):
@@ -21,7 +21,7 @@ class Board:
             
         return board_to_print
         
-    def create_board(self) -> list:
+    def create_board(self, first_move_row: int, first_move_col: int) -> list:
         '''
         Creates a board where each square is a 0, 
         a bomb or the number of bombs adjacent to it.
@@ -36,6 +36,9 @@ class Board:
         while bombs_added < self.bombs:
             row = r.randint(0, self.dim_size - 1)
             col = r.randint(0, self.dim_size - 1)
+            # Do not add a bomb to the user's first selected spot
+            if (row, col) == (first_move_row, first_move_col):
+                continue
             # Check if the board already contains a bomb before adding one
             if not board[row][col]:
                 board[row][col] = '*' 
