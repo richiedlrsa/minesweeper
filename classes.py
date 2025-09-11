@@ -6,20 +6,37 @@ class Board:
         self.bombs = bombs
         self.neighbors = {}
         self.has_bomb = set()
-        self.board = []
+        self.board = None
         self.dug = set()
         
     def __str__(self):
-        first_row = [str(i) for i in range(self.dim_size)]
-        board_to_print = '    ' + ' | '.join(first_row) + ' |' + '\n' + ('-' * (4 * self.dim_size + 3)) + '\n'
-        for row in range(self.dim_size):
-            row_to_print = [str(row)] + [
-                str(self.board[row][col]) if (row, col) in self.dug or self.board[row][col] == 'f' 
-                else ' ' 
-                for col in range(self.dim_size)]
-            board_to_print += ' | '.join(row_to_print) + ' |' + '\n' + ('-' * (4 * self.dim_size + 3)) + '\n'
+        padding = 2
+    
+        col_headers = [str(i).center(padding) for i in range(self.dim_size)]
+        header_list = [' ' * padding] + col_headers
+        header_row = ' | '.join(header_list)
+        
+        separator_line = '-' * len(header_row)
+        
+        board_rows = [header_row, separator_line]
+
+        for r in range(self.dim_size):
+            row_header = str(r).center(padding)
+            content_list = [row_header]
             
-        return board_to_print
+            if not self.board:
+                content_list.extend([' ' * padding for _ in range(self.dim_size)])
+            else:
+                for c in range(self.dim_size):
+                    cell_value = ' '
+                    if (r, c) in self.dug or self.board[r][c] == 'f':
+                        cell_value = str(self.board[r][c])
+                    content_list.append(cell_value.center(padding))
+
+            board_rows.append(' | '.join(content_list))
+            board_rows.append(separator_line)
+            
+        return '\n'.join(board_rows)
         
     def create_board(self, first_move_row: int, first_move_col: int) -> list:
         '''
