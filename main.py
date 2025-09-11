@@ -1,10 +1,11 @@
 from classes import Board
 
 def main_loop(current_game):
+
+    first_move = True
+
     while not current_game.has_won():
         print(current_game)
-        
-        first_move = True
         
         flag = input('Would you like to add/remove a flag? (enter "Add" to add, "Remove" to remove, "No" or enter to skip):  ').lower()
         
